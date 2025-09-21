@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Job Tracker — Save from LinkedIn",
+  "version": "1.0.1",
+  "description": "Save LinkedIn job postings (company, role, location, URL) to your Job Tracker API.",
+  "permissions": ["storage", "activeTab", "scripting", "contextMenus"],
+  "host_permissions": ["https://www.linkedin.com/*", "http://localhost:4000/*", "https://*/", "http://*/"],
+  "action": { "default_title": "Save Job to Job Tracker" },
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "content_scripts": [ { "matches": ["https://www.linkedin.com/*"], "js": ["content.js"], "css": ["styles.css"], "run_at": "document_idle" } ]
+}
